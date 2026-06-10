@@ -1,0 +1,25 @@
+# ⚠️ Chỉ dùng local dev — KHÔNG commit lên Git
+# Chạy: --spring.profiles.active=local
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db
+    username: postgres
+    password: vantinh20082005
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+          facebook:
+            client-id: ${FACEBOOK_CLIENT_ID}
+            client-secret: ${FACEBOOK_CLIENT_SECRET}
+
+jwt:
+  secret: yourSecretKeyYourSecretKeyYourSecretKeyYourSecretKeyYourSecretKeyYourSecretKey
+
+cors:
+  allowed-origins: http://localhost:3000,http://localhost:8081,http://127.0.0.1:3000,http://localhost:8080
